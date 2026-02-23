@@ -1,15 +1,14 @@
 const KEY = 'chesscryptic_theme'
-const THEMES = ['paper', 'nordic', 'natural']
+const THEMES = ['natural', 'dark']
 
 export const THEME_LABELS = {
-  paper: 'Paper & Ink',
-  nordic: 'Nordic Twilight',
-  natural: 'Natural Studio',
+  natural: 'Light',
+  dark: 'Dark',
 }
 
 export function getTheme() {
   const saved = localStorage.getItem(KEY)
-  return THEMES.includes(saved) ? saved : 'paper'
+  return THEMES.includes(saved) ? saved : 'natural'
 }
 
 export function setTheme(name) {

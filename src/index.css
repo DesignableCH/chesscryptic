@@ -4,7 +4,7 @@ html {
   scrollbar-gutter: stable;
 }
 
-/* ── Theme: Paper & Ink (default) ── */
+/* ── Theme: Paper & Ink (disabled) ──
 [data-theme="paper"] {
   --bg-primary: #FAF9F7;
   --bg-card: #FFFFFF;
@@ -26,8 +26,9 @@ html {
   --border: rgba(0, 0, 0, 0.06);
   --border-accent: rgba(124, 111, 100, 0.2);
 }
+*/
 
-/* ── Theme: Nordic Twilight ── */
+/* ── Theme: Nordic Twilight (disabled) ──
 [data-theme="nordic"] {
   --bg-primary: #16161E;
   --bg-card: #1E1E28;
@@ -49,8 +50,9 @@ html {
   --border: rgba(255, 255, 255, 0.06);
   --border-accent: rgba(167, 139, 250, 0.2);
 }
+*/
 
-/* ── Theme: Natural Studio ── */
+/* ── Theme: Natural Studio (light) ── */
 [data-theme="natural"] {
   --bg-primary: #F5F0EB;
   --bg-card: #FDFBF9;
@@ -71,6 +73,29 @@ html {
   --incorrect-glow: rgba(192, 102, 90, 0.1);
   --border: rgba(80, 50, 20, 0.06);
   --border-accent: rgba(139, 111, 71, 0.2);
+}
+
+/* ── Theme: Dark ── */
+[data-theme="dark"] {
+  --bg-primary: #1A1916;
+  --bg-card: #23221E;
+  --bg-card-dim: rgba(255, 255, 255, 0.03);
+  --bg-board-light: #A69478;
+  --bg-board-dark: #6B5842;
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.2);
+  --text-primary: #E0DACF;
+  --text-secondary: #9B9184;
+  --text-muted: #6B6358;
+  --text-faint: #3E3A34;
+  --accent: #C4A265;
+  --accent-hover: #A88A50;
+  --accent-glow: rgba(196, 162, 101, 0.12);
+  --correct: #7DB56E;
+  --correct-glow: rgba(125, 181, 110, 0.12);
+  --incorrect: #C46B5E;
+  --incorrect-glow: rgba(196, 107, 94, 0.12);
+  --border: rgba(255, 255, 255, 0.06);
+  --border-accent: rgba(196, 162, 101, 0.2);
 }
 
 /* ── Smooth theme transition baseline ── */

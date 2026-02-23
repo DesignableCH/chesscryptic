@@ -1,11 +1,14 @@
 import { Chessboard } from 'react-chessboard'
 
+const EMPTY_FEN = '8/8/8/8/8/8/8/8 w - - 0 1'
+
 export default function PuzzleBoard({
   fen,
   squareStyles,
   onSquareClick,
   boardOrientation = 'white',
   hideNotation = false,
+  showPieces = true,
 }) {
   const root = document.documentElement
   const style = getComputedStyle(root)
@@ -17,7 +20,7 @@ export default function PuzzleBoard({
       <Chessboard
         options={{
           id: 'puzzle-board',
-          position: fen,
+          position: showPieces ? fen : EMPTY_FEN,
           squareStyles,
           allowDragging: false,
           orientation: boardOrientation,

@@ -8,6 +8,8 @@ import HintCard from './HintCard'
 import ResultCard from './ResultCard'
 import PuzzleTimeline from './PuzzleTimeline'
 
+const VISION_FEN = '4k3/8/8/8/8/8/8/4K3 w - - 0 1'
+
 function formatShortDate(dateKey) {
   return new Date(dateKey + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
 }
@@ -34,7 +36,7 @@ export default function PuzzleScreen({ dateKey, onBack, onNavigate }) {
     ? new Date(entry.dateKey + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
     : ''
 
-  const [game, setGame] = useState(() => new Chess(puzzle.fen))
+  const [game, setGame] = useState(() => new Chess(puzzle.type === 'vision' ? VISION_FEN : puzzle.fen))
   const [solved, setSolved] = useState(false)
   const [savedToProgress, setSavedToProgress] = useState(false)
   const [previouslySolved, setPreviouslySolved] = useState(false)
@@ -47,7 +49,7 @@ export default function PuzzleScreen({ dateKey, onBack, onNavigate }) {
   const [streak, setStreak] = useState(() => getStreak())
 
   useEffect(() => {
-    setGame(new Chess(puzzle.fen))
+    setGame(new Chess(puzzle.type === 'vision' ? VISION_FEN : puzzle.fen))
     setSolved(false)
     setSavedToProgress(false)
     setPreviouslySolved(false)
@@ -75,9 +77,9 @@ export default function PuzzleScreen({ dateKey, onBack, onNavigate }) {
 
   useEffect(() => {
     function handleKey(e) {
-      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+      if (e.key === 'ArrowLeft') {
         if (hasPrev) onNavigate(unlocked[currentIndex - 1].dateKey)
-      } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+      } else if (e.key === 'ArrowRight') {
         if (hasNext) onNavigate(unlocked[currentIndex + 1].dateKey)
       }
     }
@@ -160,13 +162,26 @@ export default function PuzzleScreen({ dateKey, onBack, onNavigate }) {
         <header className="w-full flex items-center">
           <button
             onClick={onBack}
-            className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors p-2 -ml-2 rounded-lg"
+            className="sm:hidden text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors p-2 -ml-2 rounded-lg"
             aria-label="Back to hub"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M19 12H5M12 19l-7-7 7-7" />
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+              <polyline points="9 22 9 12 15 12 15 22" />
             </svg>
           </button>
+          <div className="hidden sm:flex w-16 shrink-0 items-center justify-center">
+            <button
+              onClick={onBack}
+              className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors p-2 rounded-lg"
+              aria-label="Back to hub"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </button>
+          </div>
 
           <div className="flex-1 text-center">
             <h1 className="text-xl font-bold text-[var(--text-primary)]">
@@ -182,7 +197,7 @@ export default function PuzzleScreen({ dateKey, onBack, onNavigate }) {
             )}
           </div>
 
-          <div className="w-[36px]" />
+          <div className="w-[36px] sm:w-16" />
         </header>
 
         <HintCard
@@ -234,25 +249,13 @@ export default function PuzzleScreen({ dateKey, onBack, onNavigate }) {
 
           <div className="relative w-full max-w-[560px] aspect-square overflow-hidden">
             <PuzzleBoard
-              fen={game.fen()}
+              fen={puzzle.fen}
               squareStyles={squareStyles}
               onSquareClick={handleSquareClick}
               boardOrientation={puzzle.orientation || 'white'}
-              hideNotation={!!puzzle.coordinateDrill}
+              hideNotation={puzzle.type === 'vision'}
+              showPieces={puzzle.type !== 'vision'}
             />
-            {solved && showExplanation && (
-              <div className="absolute inset-0 z-10 flex items-center justify-center rounded-lg">
-                <ResultCard
-                  explanation={puzzle.explanation}
-                  onNextPuzzle={onBack}
-                  onReplay={handleReplay}
-                  onClose={() => setShowExplanation(false)}
-                  puzzleNumber={puzzleNumber}
-                  attempts={savedAttempts ?? attempts}
-                  streak={streak}
-                />
-              </div>
-            )}
           </div>
 
           <div className="hidden sm:flex w-16 shrink-0 flex-col items-center justify-center gap-1">
@@ -319,6 +322,25 @@ export default function PuzzleScreen({ dateKey, onBack, onNavigate }) {
             )}
           </div>
         </div>
+
+        {solved && showExplanation && (
+          <div className="w-full flex justify-center">
+            <div className="hidden sm:block w-16 shrink-0" />
+            <div className="w-full max-w-[560px]">
+              <ResultCard
+                explanation={puzzle.explanation}
+                story={puzzle.story}
+                onNextPuzzle={onBack}
+                onReplay={handleReplay}
+                onClose={() => setShowExplanation(false)}
+                puzzleNumber={puzzleNumber}
+                attempts={savedAttempts ?? attempts}
+                streak={streak}
+              />
+            </div>
+            <div className="hidden sm:block w-16 shrink-0" />
+          </div>
+        )}
 
         <div className="w-full flex flex-col items-center gap-4">
           <button
